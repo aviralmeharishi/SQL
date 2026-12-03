@@ -30,7 +30,7 @@ CREATE TABLE orders (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
-CREATE TABLE order_details ( -- Renamed from 'orderdeta...' for clarity
+CREATE TABLE orderdetails (
     order_detail_id INT PRIMARY KEY,
     order_id INT,
     product_id INT,

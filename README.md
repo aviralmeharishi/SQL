@@ -1,45 +1,61 @@
-# SQL Basics and Advanced Techniques 🚀
-  Welcome to the SQL repository! This is a comprehensive collection of SQL scripts designed to help users at all levels understand and implement SQL for data manipulation, management, and analysis. From basic       queries to advanced performance optimization techniques, this repository serves as a practical guide to solving real-world data problems.
+<div align="center">
 
-# 📖 Table of Contents
-  1. Introduction
-  2. Features
-  3. Setup and Usage
-  4. Topics Covered
-  5. Contributing
+# 🗄️ SQL Case Studies
 
-     
-## 🔍 Introduction
-  SQL (Structured Query Language) is the standard language used to interact with relational databases. This repository covers various SQL commands and techniques, making it easy to learn, practice, and reference   SQL concepts across different scenarios and datasets.
+**Four business case studies in MySQL, from basic SELECTs up to window functions and CTEs.**
 
-## 🌟 Features
-- Beginner to Advanced Queries: Examples range from simple data selection to complex joins, subqueries, and aggregations.
-- Database Optimization Tips: Scripts include indexing, query tuning, and best practices for faster data retrieval.
-- Real-World Data Scenarios: Learn SQL with scenarios that mimic real business and analytical problems.
-- Integration with Visualization Tools: Examples of SQL usage with BI and data visualization platforms like Power BI and Tableau.
-- Comprehensive Explanations: Well-documented code with comments explaining each part of the query.
-## ⚙️ Setup and Usage
-- Clone the Repository:
-- bash
-- Copy code
-- git clone https://github.aviralmeharishi/SQL-Repo.git
-- Supply Chain : These scripts are compatible with MySQL, PostgreSQL, SQL Server, and other SQL-based systems.
-- Run Queries: Load the .sql files into your SQL editor or command-line tool to execute the scripts.
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Queries](https://img.shields.io/badge/queries-200%2B-success)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-## 📝 Topics Covered
-  - Basic Queries: SELECT, WHERE, ORDER BY, GROUP BY
-  - Joins and Relationships: INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN
-  - Subqueries and Nested Queries
-  - Views, Indexes, and Constraints
-  - Stored Procedures, Functions, and Triggers
-  - Performance Tuning: Index optimization, query analysis, and best practices
-  - Case Studies: Industry-specific SQL queries for e-commerce, finance, and healthcare analytics
-## 🤝 Contributing
--- We welcome contributions! To add new queries, improve documentation, or suggest new features:
+</div>
 
-1. Fork the repository.
-2. Create a new branch for your feature or fix.
-3. Submit a pull request with a detailed description.
+---
 
+## 📂 What's inside
 
-Happy querying! 🎉
+| Case study | Business question | Tables | What it practises |
+|---|---|---|---|
+| ☕ [**Coffee Shop Analysis**](Coffee%20Shop%20Analysis) | Who buys what, and which products sell best? | 4 tables, 2,552 rows | JOINs, CASE pivots, `RANK`, `LAG`, `NTILE`, rolling averages |
+| 📦 [**Supply Chain Case Study**](Supply%20Chain%20Case%20Study) | How do suppliers, products and customers connect for a food distributor? | 5 tables, 3,100+ rows | Multi-table JOINs, subqueries, `LAG`, UNION |
+| 👩‍💼 [**HR Dataset Case Study**](HR%20DATASET%20CASE%20STUDY) | Salaries, departments and job history | 7 tables | JOINs and subqueries |
+| 🏪 [**Bigmart Sales Case Study**](Bigmart%20Sales%20Case%20Study) | Which items and outlets drive sales? | 3 tables | Aggregations, GROUP BY, outlet comparisons |
+
+Every folder has its own data script, so you can rebuild the database and run every query yourself.
+
+## ✨ A few findings
+
+**Coffee shop (Jan 2024, ₹6.09 lakh revenue):**
+- ☕ **Espresso** sells the most cups (884), but **Latte** brings in the most money (₹1.34 lakh).
+- 🤝 The most common combo is **Espresso + Masala Chai**, bought together in 77 orders.
+- 💰 The top 10% of customers bring in about **17%** of the revenue.
+
+**Supply chain (2012–2014):**
+- 📈 **2013** was the best year, with 408 orders and about 6.58 lakh in sales.
+- 🏭 The top supplier by revenue is **Aux joyeux ecclésiastiques**.
+- 🏷️ Discounts saved customers about **94,900** in total.
+
+## 🚀 Run it yourself
+
+```bash
+git clone https://github.com/aviralmeharishi/SQL.git
+cd SQL
+```
+
+Then, in MySQL (Workbench or the command line), run the scripts in this order:
+
+| Case study | 1. Tables | 2. Data | 3. Queries |
+|---|---|---|---|
+| Coffee Shop | `Coffee Shop Analysis table creation.sql` | `coffee_sales_data.sql` | `Coffee Shop Analysis.sql` |
+| Supply Chain | `1_DDL_Case Study.sql` | `2_Data.sql`, then `3_Data Constraints.sql` | `SQL CASE STUDY.sql` |
+| HR | — | the files in `Data/` | `HR DATASET CASE STUDY.sql` |
+
+## 🧰 SQL covered
+
+`SELECT` · `WHERE` · `GROUP BY` / `HAVING` · `INNER` / `LEFT` / `RIGHT` / self JOINs · subqueries and correlated subqueries · CTEs · `CASE` pivots · window functions (`RANK`, `ROW_NUMBER`, `LAG`, `NTILE`, running and moving totals) · date functions · `UNION`
+
+---
+
+<div align="center">
+Made by <a href="https://github.com/aviralmeharishi">Aviral Meharishi</a>
+</div>

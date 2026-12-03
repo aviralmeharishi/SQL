@@ -21,7 +21,8 @@ SELECT PRODUCT_NAME, CATEGORY FROM PRODUCTS ORDER BY 1 ASC; # IN TOTAL WE HAVE 6
 
 
 -- 5. How many customers are registered in the database?
-SELECT DISTINCT CONCAT(FIRST_NAME," " ,LAST_NAME) FROM CUSTOMERS; # 95 CUSTOMERS ARE REGISTERED 
+SELECT COUNT(*) AS TOTAL_CUSTOMERS FROM CUSTOMERS; # 300 CUSTOMERS ARE REGISTERED
+# (only 95 unique names though - many customers share the same name, so counting names gives the wrong answer)
 
 
 -- 6. What is the total number of orders placed?
@@ -82,12 +83,12 @@ GROUP BY 2,3,4;
 
 
 -- 16. Find the names of products that have been ordered at least 50 times (in terms of total quantity across all orders). (Requires JOIN, GROUP BY, HAVING)
-SELECT P.PRODUCT_NAME, COUNT(OD.PRODUCT_ID) FROM products P JOIN orderdetails OD
-USING(PRODUCT_ID) GROUP BY 1 HAVING COUNT(OD.product_id) >= 50;
+SELECT P.PRODUCT_NAME, SUM(OD.QUANTITY) AS TOTAL_QUANTITY FROM products P JOIN orderdetails OD
+USING(PRODUCT_ID) GROUP BY 1 HAVING SUM(OD.QUANTITY) >= 50;	# ALL 6 PRODUCTS CROSS 50 UNITS (ESPRESSO LEADS WITH 884)
 
 
 -- 17. List the names of customers who registered in the last quarter of 2023 (Oct-Dec). (Requires Date Function)
-SELECT * FROM CUSTOMERS WHERE QUARTER(REGISTRATION_DATE) = 4; # SO 79 PEOPLE REGISTERED IN THE LAST QUARTER OF 2023
+SELECT * FROM CUSTOMERS WHERE QUARTER(REGISTRATION_DATE) = 4 AND YEAR(REGISTRATION_DATE) = 2023; # SO 79 PEOPLE REGISTERED IN THE LAST QUARTER OF 2023
 
 
 -- 18. Find the order_id for all orders containing 'Espresso'. (Requires JOIN and WHERE)
@@ -115,8 +116,9 @@ WHERE CUSTOMER_ID IN
 (SELECT CUSTOMER_ID FROM CUSTOMERS WHERE WORKING_CITY = 'DELHI');	# IN TOTAL 77 ORDER IDS  ARE FROM DELHI
 
 
--- 23. List the different states (address_state) present in the Customers table without duplicates.
-SELECT distinct BIRTH_STATE FROM CUSTOMERS;
+-- 23. List the different states present in the Customers table without duplicates.
+-- (the table has no address_state column, so birth_state is the only state column we can use)
+SELECT DISTINCT BIRTH_STATE FROM CUSTOMERS;
 
 
 -- 24. Find the total revenue generated from 'Beverage' category products. Calculate using OrderDetails.quantity and Products.price. (Requires JOIN, WHERE, SUM)
@@ -153,21 +155,22 @@ WITH TEM AS
 	(SELECT PRODUCT_NAME, SUM(OD.QUANTITY) AS TOT
 	FROM PRODUCTS JOIN ORDERDETAILS OD USING(PRODUCT_ID) 
 	GROUP BY 1)
-SELECT PRODUCT_NAME, RANK() OVER (ORDER BY TOT) AS RANKING FROM TEM;
+SELECT PRODUCT_NAME, TOT AS TOTAL_QUANTITY, RANK() OVER (ORDER BY TOT DESC) AS RANKING FROM TEM;	# ESPRESSO IS NO. 1
 
 
 -- 29. Find customers who ordered both 'Espresso' and 'Masala Chai'. List their customer_id and names. (Requires JOIN, GROUP BY, HAVING, or Subqueries)
-SELECT C.CUSTOMER_ID, C.FIRST_NAME, C.LAST_NAME, P.PRODUCT_NAME
+SELECT C.CUSTOMER_ID, C.FIRST_NAME, C.LAST_NAME
 FROM CUSTOMERS C JOIN ORDERS USING(CUSTOMER_ID)
 JOIN orderdetails USING(ORDER_ID) 
 JOIN PRODUCTS P USING(PRODUCT_ID)
 WHERE P.PRODUCT_NAME IN ("ESPRESSO", "MASALA CHAI")
-GROUP BY 1,2,3,4
-having COUNT(DISTINCT P.PRODUCT_NAME) = 2; 	# NO ONE ORDERED IN SUCH A WAY
+GROUP BY 1,2,3
+HAVING COUNT(DISTINCT P.PRODUCT_NAME) = 2; 	# 112 CUSTOMERS ORDERED BOTH
+# (product_name must not be in GROUP BY - otherwise every group has just one product and the answer becomes zero)
 
 
 -- 30. Calculate the running total of total_amount for orders placed in January 2024, ordered by order_date. (Requires Window Function SUM() OVER())
-SELECT *, SUM(TOTAL_AMOUNT) OVER (ORDER BY ORDER_DATE) FROM ORDERS WHERE MONTH(ORDER_dATE) = 1;
+SELECT *, SUM(TOTAL_AMOUNT) OVER (ORDER BY ORDER_DATE) FROM ORDERS WHERE MONTH(ORDER_DATE) = 1 AND YEAR(ORDER_DATE) = 2024;
 
 
 -- 31. Find the difference in days between the registration date and the first order date for each customer who has placed an order. (Requires JOIN, Subquery/Window Function, Date Functions)
@@ -198,6 +201,11 @@ GROUP BY 1,2;
 
 
 -- 34. Find the order details (order_id, product_name, quantity) for orders where the quantity of any single item is greater than the average quantity per item across all orders. (Requires Subquery on OrderDetails)
+SELECT OD.ORDER_ID, P.PRODUCT_NAME, OD.QUANTITY
+FROM orderdetails OD JOIN PRODUCTS P USING(PRODUCT_ID)
+WHERE OD.QUANTITY > (SELECT AVG(QUANTITY) FROM orderdetails);
+
+
 -- 35. List products that were never sold. (Requires LEFT JOIN/IS NULL or Subquery with NOT IN/NOT EXISTS)
 SELECT P.PRODUCT_ID FROM PRODUCTS P WHERE P.PRODUCT_ID NOT IN (SELECT PRODUCT_ID FROM ORDERDETAILS);
 
@@ -209,12 +217,14 @@ SELECT P.PRODUCT_ID FROM PRODUCTS P WHERE NOT EXISTS
 
 -- 36. Calculate the month-over-month growth rate in total sales (total_amount). (Requires Window Functions LAG(), Date Functions, GROUP BY Month)
 with tem_1 as 
-	(select date_format(order_date,"%m, %y") as salemonth, sum(total_amount) as monthly_total from orders group by 1),
+	(select date_format(order_date,"%Y-%m") as salemonth, sum(total_amount) as monthly_total from orders group by 1),
     tem_2 as
-		(select monthly_total, salemonth , lag(monthly_total, 1) over (order by salemonth) as pre_mon_total,
-        monthly_total - lag(monthly_total,1) over(order by salemonth) * 100 as mon_mon_growth_rate from tem_1)
+		(select salemonth, monthly_total, lag(monthly_total, 1) over (order by salemonth) as pre_mon_total from tem_1)
         
-select salemonth, monthly_total, round(mon_mon_growth_rate, 4) as growth_rate from tem_2 order by 1;
+select salemonth, monthly_total, pre_mon_total,
+round((monthly_total - pre_mon_total) * 100 / pre_mon_total, 2) as growth_rate_pct
+from tem_2 order by 1;
+# all orders are from Jan 2024, so growth is NULL for now - the query is ready for more months of data
 
 
 -- 37. Find the average time (in days) between consecutive orders for each customer who has placed more than one order. (Requires Window Functions LAG() or LEAD(), Date Functions, GROUP BY Customer)
@@ -228,18 +238,18 @@ select customer_id, avg(datediff( order_date, prev_order_date)) as diff from tem
 
 -- 38. Pivot: Display the total sales amount (quantity * price) for each product (product_name) broken down by month for the year 2024. Rows should be products, columns should be months (Jan, Feb, etc.). (Requires JOINs, Date Functions, GROUP BY, CASE statement PIVOT)
 select p.product_name,
-sum(case when month(o.order_date) = 1 then od.quantity*od.retail_price else 1 end) as Jan_Sales,
-sum(case when month(o.order_date) = 2 then od.quantity*od.retail_price else 1 end) as Feb_Sales,
-sum(case when month(o.order_date) = 3 then od.quantity*od.retail_price else 0 end) as Mar_Sales,
-sum(case when month(o.order_date) = 4 then od.quantity*od.retail_price else 0 end) as Apr_Sales,
-sum(case when month(o.order_date) = 5 then od.quantity*od.retail_price else 0 end) as May_Sales,
-sum(case when month(o.order_date) = 6 then od.quantity*od.retail_price else 0 end) as Jun_Sales,
-sum(case when month(o.order_date) = 7 then od.quantity*od.retail_price else 0 end) as Jul_Sales,
-sum(case when month(o.order_date) = 8 then od.quantity*od.retail_price else 0 end) as Aug_Sales,
-sum(case when month(o.order_date) = 9 then od.quantity*od.retail_price else 0 end) as Sept_Sales,
-sum(case when month(o.order_date) = 10 then od.quantity*od.retail_price else 0 end) as Oct_Sales,
-sum(case when month(o.order_date) = 11 then od.quantity*od.retail_price else 0 end) as Nov_Sales,
-sum(case when month(o.order_date) = 12 then od.quantity*od.retail_price else 0 end) as Dec_Sales
+sum(case when month(o.order_date) = 1 then od.retail_price else 0 end) as Jan_Sales,
+sum(case when month(o.order_date) = 2 then od.retail_price else 0 end) as Feb_Sales,
+sum(case when month(o.order_date) = 3 then od.retail_price else 0 end) as Mar_Sales,
+sum(case when month(o.order_date) = 4 then od.retail_price else 0 end) as Apr_Sales,
+sum(case when month(o.order_date) = 5 then od.retail_price else 0 end) as May_Sales,
+sum(case when month(o.order_date) = 6 then od.retail_price else 0 end) as Jun_Sales,
+sum(case when month(o.order_date) = 7 then od.retail_price else 0 end) as Jul_Sales,
+sum(case when month(o.order_date) = 8 then od.retail_price else 0 end) as Aug_Sales,
+sum(case when month(o.order_date) = 9 then od.retail_price else 0 end) as Sept_Sales,
+sum(case when month(o.order_date) = 10 then od.retail_price else 0 end) as Oct_Sales,
+sum(case when month(o.order_date) = 11 then od.retail_price else 0 end) as Nov_Sales,
+sum(case when month(o.order_date) = 12 then od.retail_price else 0 end) as Dec_Sales
 from products p join orderdetails od using(product_id)
 join orders o using(order_id)
 where extract(year from o.order_date) = 2024
@@ -248,14 +258,16 @@ order by 1;
 
 
     
--- 40. For each product category, find the product with the highest unit price within that category. Display category and product name. (Requires Window Function ROW_NUMBER() or RANK() partitioned by category or Subquery)
-select category, product_name, price , rank() over(partition by category order by price desc) as Ranking from products;
+-- 39. For each product category, find the product with the highest unit price within that category. Display category and product name. (Requires Window Function ROW_NUMBER() or RANK() partitioned by category or Subquery)
+with ranked as
+	(select category, product_name, price, rank() over(partition by category order by price desc) as ranking from products)
+select category, product_name, price from ranked where ranking = 1;	# LATTE (BEVERAGE) AND GREEN TEA (TEA)
 
 -- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Master Level (Focus: Advanced Window Functions, Complex Logic, CTEs, Optimization Concepts)
 
--- 41. (Using CTE) Define a Common Table Expression (CTE) for customer total spending, then use it to find the percentage of total revenue contributed by the top 10% of customers.
+-- 40. (Using CTE) Define a Common Table Expression (CTE) for customer total spending, then use it to find the percentage of total revenue contributed by the top 10% of customers.
 with sumup as
 	(Select c.Customer_id, sum(o.total_amount) as total_spending from customers c join orders o using(customer_id) group by 1),
     
@@ -269,21 +281,21 @@ sum(case when spending = 1 then total_spending else 0 end)* 100 / sum(total_spen
 
 
 
--- 42. Calculate the 7-day moving average of the total daily sales amount (total_amount) for January 2024. (Requires Window Function with frame clause ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+-- 41. Calculate the 7-day moving average of the total daily sales amount (total_amount) for January 2024. (Requires Window Function with frame clause ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
 with tem as 
-	(select date(order_date) as sale_date, total_amount, (total_amount) as sum_up from orders where month(order_date) = 1 and year(order_date) = 2024 group by 1,2)
+	(select date(order_date) as sale_date, sum(total_amount) as daily_sales from orders where month(order_date) = 1 and year(order_date) = 2024 group by 1)
     
-select sale_date, total_amount, avg(total_amount) over(order by sale_date rows between 6 preceding and current row) as 6_day_rolling_avg from tem;
+select sale_date, daily_sales, round(avg(daily_sales) over(order by sale_date rows between 6 preceding and current row), 2) as rolling_avg_7_day from tem;
 
 
--- 43. Identify "loyal" customers: those who placed an order in every month of a specific period (e.g., Q4 2023, based on registration_date, or Jan 2024 based on order_date). Assume orders only exist for Jan 2024 based on data. Find customers who ordered in Jan 2024. (A more complex version would involve checking across multiple months if data existed). (Requires GROUP BY, COUNT DISTINCT Month)
+-- 42. Identify "loyal" customers: those who placed an order in every month of a specific period (e.g., Q4 2023, based on registration_date, or Jan 2024 based on order_date). Assume orders only exist for Jan 2024 based on data. Find customers who ordered in Jan 2024. (A more complex version would involve checking across multiple months if data existed). (Requires GROUP BY, COUNT DISTINCT Month)
 Select distinct month(order_date) from orders;
 # So we only have the data having order_date of month of jan 2024
 
 Select distinct concat(c.first_name, " ", c.last_name) as Name, o.order_date from customers c join orders o using(customer_id) where month(o.order_date) = 1;
 
 
--- 44. Find pairs of products that are frequently bought together in the same order. List pairs (product_id_1, product_id_2) and the number of times they appeared together. (Requires Self-Join on OrderDetails, GROUP BY)
+-- 43. Find pairs of products that are frequently bought together in the same order. List pairs (product_id_1, product_id_2) and the number of times they appeared together. (Requires Self-Join on OrderDetails, GROUP BY)
 select od1.product_id as Product_Id_1,
 od2.product_id as Product_Id_2,
 count(*) as Total_Appearance
@@ -293,13 +305,13 @@ group by 1,2
 order by total_appearance desc;
 
 
--- 45. Assign customers into quartiles (4 groups) based on their total spending. Display customer_id, name, total spending, and quartile number. (Requires Window Function NTILE(4))
+-- 44. Assign customers into quartiles (4 groups) based on their total spending. Display customer_id, name, total spending, and quartile number. (Requires Window Function NTILE(4))
 with tem as 
 	(Select customer_id, sum(total_amount) as total_spending from orders group by 1)
     ,tem2 as
     (select t.customer_id, c.first_name, c.Birth_State, t.total_spending, ntile(4) over(order by t.total_spending) as Quartile_number
     from customers c join tem t using(customer_id))
     
-    select * from tem2 where quartile_number = 1;
+    select * from tem2 order by quartile_number, total_spending desc;
     
     

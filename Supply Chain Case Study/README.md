@@ -1,64 +1,49 @@
-# SQL - Supply Chain Case Study 📦
-  - Welcome to the SQL - Supply Chain Case Study repository! This repository contains SQL scripts and exercises based on a fictional company, Richard’s Supply, which specializes in food product distribution. These exercises are designed to help users practice SQL skills through real-world inspired scenarios, focusing on relational database management, data retrieval, and complex query writing.
+<div align="center">
 
-## 📋 Table of Contents
-1. Case Study Overview
-2. Database Structure
-3. Questions and Exercises
-4. Setup and Usage
-5. Contributing
-6. License
-   
-## 🔍 Case Study Overview
-  - Richard’s Supply is a fictional supply chain company dealing with various food products. They collaborate with numerous suppliers and manage orders from multiple customers. This repository covers typical data management tasks and analysis scenarios that a supply chain database might encounter, from basic queries to complex analytical insights.
+# 📦 Supply Chain Case Study: Richard's Supply
 
-The database has been maintained for two years and includes tables for suppliers, customers, products, and orders. Each order may contain multiple products, quantities, and prices, providing a rich set of data for SQL practice.
+**A food distributor's suppliers, products, customers and orders, analysed in MySQL.**
 
-## 📊 Database Structure
-The case study is based on a simplified Entity-Relationship (ER) Diagram for a supply chain database that includes the following entities:
+</div>
 
-  - Suppliers: Each supplier offers specific products.
-  - Customers: Customers place orders for products.
-  - Orders: Each order may contain multiple items, quantities, and pricing details.
-  - Products: Details of various food products sold by Richard’s Supply.
-## ✍️ Questions and Exercises
-  The SQL exercises are divided into four sections based on difficulty level:
+---
 
-### Section A: Level 1 Questions
-- Basic data retrieval and simple analytical queries. Examples:
-  - Read data from all tables.
-  - Find the country-wise count of customers.
-  -  Display non-discontinued products.
-  
-### Section B: Level 2 Questions
-- Intermediate SQL concepts, such as aggregations and subqueries. Examples:
-  - Calculate year-wise total revenue.
-  - Find the top 3 suppliers by revenue generated.
+## 🧾 The data
 
-### Section C: Level 3 Questions
-- Advanced queries requiring a deeper understanding of SQL, such as complex joins and grouping. Examples:
-  - Fetch customer details who ordered more than 10 products in a single order.
-  - List companies that supply products costing over 100.
-### Section D: Level 4 Questions
-- Challenging queries that mimic real-world analytical questions. Examples:
-  - Identify orders with the highest amount saved after applying discounts.
-  - Display products for which the UK depends on other countries for supply.
-  - Additional exercises are provided in each section for users to practice independently.
+Richard's Supply is a fictional food distributor with three years of orders (2012–2014).
 
-# ⚙️ Setup and Usage
-- Clone the Repository:
-- bash
-- Copy code
-- git clone https://github.com/yourusername/SQL-Supply-Chain-Case-Study.git
-- Load the Database: Create the database structure and load sample data as per the provided ER diagram (ER diagram can be found in the repository).
-- Execute Queries: Run the .sql files for each exercise section in a SQL editor of your choice.
+| Table | Rows | What it holds |
+|---|---|---|
+| `Customer` | 91 | name, city, country |
+| `Supplier` | 29 | company, contact, country |
+| `Product` | 78 | name, supplier, list price, package, discontinued flag |
+| `Orders` | 830 | date, customer, total amount |
+| `OrderItem` | 2,155 | product, selling price and quantity in each order |
 
+## ✨ What the data says
 
-# 🤝 Contributing
-- We welcome contributions to expand and improve this case study! If you’d like to add new questions, optimize existing queries, or contribute new sections, please:
+- 📈 **2013** was the busiest year: 408 orders and about 6.58 lakh in sales.
+- 🏭 The top three suppliers by revenue are **Aux joyeux ecclésiastiques**, **Plutzer Lebensmittelgroßmärkte** and **Gai pâturage**.
+- 🏷️ Discounts (list price minus selling price) saved customers about **94,900** in total.
+- 🛒 **88 customers** placed at least one order with more than 10 units.
+- 🚫 70 of the 78 products are still active, and only 2 customers never ordered.
 
-  - Fork the repository.
-  - Create a new branch for your feature.
-  - Submit a pull request with a detailed description of your contribution.
+## 🪜 Questions by level
 
-Happy querying, and enjoy learning SQL!  :)
+| Section | Focus |
+|---|---|
+| **A**: Level 1 | Basic reads, counts by country, active products, simple JOINs |
+| **B**: Level 2 | Yearly revenue, top suppliers, previous order date with `LAG` |
+| **C**: Level 3 | Big orders, self JOIN for customers in the same city |
+| **D**: Level 4 | Discount savings, demand-based product picks, a combined customer–supplier list with `UNION`, and the UK's import dependence |
+
+## 🚀 Run it
+
+In MySQL, run the files in this order:
+
+1. `1_DDL_Case Study.sql`: creates the database, tables and indexes
+2. `2_Data.sql`: loads the data and converts `OrderDate` to a real date
+3. `3_Data Constraints.sql`: adds the foreign keys
+4. `SQL CASE STUDY.sql`: the questions with answers
+
+The full question paper is in `SQL - Supply Chain Case Study.docx`.
