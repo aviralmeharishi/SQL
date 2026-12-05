@@ -137,7 +137,7 @@ where total_sales < (select avg(total_sales) from (select sum(item_outlet_sales)
 
 
 -- 34.	Find the item type with the lowest average sales.
-select item_type, avg(item_outlet_sales) from bigmart group by 1 order by 2 desc limit 1;
+select item_type, avg(item_outlet_sales) from bigmart group by 1 order by 2 asc limit 1;
 
 
 -- 35.	Find the number of items that have an MRP above 90% of all items.
