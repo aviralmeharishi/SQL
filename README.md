@@ -19,7 +19,7 @@
 | ☕ [**Coffee Shop Analysis**](Coffee%20Shop%20Analysis) | Who buys what, and which products sell best? | 4 tables, 2,552 rows | JOINs, CASE pivots, `RANK`, `LAG`, `NTILE`, rolling averages |
 | 📦 [**Supply Chain Case Study**](Supply%20Chain%20Case%20Study) | How do suppliers, products and customers connect for a food distributor? | 5 tables, 3,100+ rows | Multi-table JOINs, subqueries, `LAG`, UNION |
 | 👩‍💼 [**HR Dataset Case Study**](HR%20DATASET%20CASE%20STUDY) | Salaries, departments and job history | 7 tables | JOINs and subqueries |
-| 🏪 [**Bigmart Sales Case Study**](Bigmart%20Sales%20Case%20Study) | Which items and outlets drive sales? | 3 tables | Aggregations, GROUP BY, outlet comparisons |
+| 🏪 [**Bigmart Sales Case Study**](Bigmart%20Sales%20Case%20Study) | Which items and outlets drive sales? | 1 table, 8,523 rows | GROUP BY / HAVING, CTEs, `NTILE`, outlet totals vs average |
 
 Every folder has its own data script, so you can rebuild the database and run every query yourself.
 
