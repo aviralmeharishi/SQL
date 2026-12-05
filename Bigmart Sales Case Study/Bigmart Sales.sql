@@ -204,9 +204,9 @@ select count(*) from tem where percentile > 90;
 
 
 -- 45.	Find the outlets with the lowest total sales.
-with tem as
-(select outlet_identifier, dense_rank() over (order by item_outlet_sales) as rnk from bigmart )
-select * from tem where rnk = 1;
+select outlet_identifier, sum(item_outlet_sales) as total_sales
+from bigmart group by outlet_identifier
+order by total_sales asc limit 1;
 
 
 -- 46.	Find the total sales of items where the visibility is higher than the mean visibility.
