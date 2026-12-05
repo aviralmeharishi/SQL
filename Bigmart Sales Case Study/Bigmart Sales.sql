@@ -162,15 +162,16 @@ JOIN
 
 
 -- 38.	Find the top 5 best-selling items based on total sales.
-with tem as
-(select item_identifier, dense_rank() over (order by item_outlet_sales desc) as ranking from bigmart)
-select * from tem where ranking <6;
+-- an item is sold in many outlets, so add up its sales first
+select item_identifier, sum(item_outlet_sales) as total_sales
+from bigmart group by item_identifier
+order by total_sales desc limit 5;
 
 
 -- 39.	Find the top 5 least-selling items based on total sales.
-with tem as
-(select item_identifier, dense_rank() over (order by item_outlet_sales asc) as ranking from bigmart)
-select * from tem where ranking <6;
+select item_identifier, sum(item_outlet_sales) as total_sales
+from bigmart group by item_identifier
+order by total_sales asc limit 5;
 
 
 -- 40.	Find the count of unique items sold in each outlet type.
