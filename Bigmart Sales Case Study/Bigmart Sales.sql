@@ -175,7 +175,7 @@ order by total_sales asc limit 5;
 
 
 -- 40.	Find the count of unique items sold in each outlet type.
-select outlet_type, count(item_identifier) from bigmart group by 1;
+select outlet_type, count(distinct item_identifier) from bigmart group by 1;
 
 
 -- 41.	Find the percentage contribution of each outlet to the total sales.
