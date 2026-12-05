@@ -226,4 +226,6 @@ select Outlet_Identifier, sum(Item_Outlet_Sales) / (2025 - min(Outlet_Establishm
 
 
 -- 50.	Find the outlets where sales exceed twice the average sales of all outlets.
-select outlet_identifier from bigmart group by 1 having sum(Item_Outlet_Sales) > 2*(select avg(Item_Outlet_Sales) from bigmart);
+select outlet_identifier, sum(item_outlet_sales) as total_sales
+from bigmart group by outlet_identifier
+having total_sales > 2 * (select avg(total_sales) from (select sum(item_outlet_sales) as total_sales from bigmart group by outlet_identifier) a);
