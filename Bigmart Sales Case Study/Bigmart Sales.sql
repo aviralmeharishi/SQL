@@ -128,7 +128,12 @@ select outlet_identifier from bigmart group by 1 order by avg(Item_Outlet_Sales)
 
 
 -- 33.	Find the number of outlets where the total sales are below the overall average sales.
-select outlet_identifier from bigmart group by 1 having sum(Item_Outlet_Sales) < (select avg(Item_Outlet_Sales) from bigmart););
+-- compare each outlet's total with the average outlet total, not with the average row
+select count(*) from (
+    select outlet_identifier, sum(item_outlet_sales) as total_sales
+    from bigmart group by outlet_identifier
+) t
+where total_sales < (select avg(total_sales) from (select sum(item_outlet_sales) as total_sales from bigmart group by outlet_identifier) a);
 
 
 -- 34.	Find the item type with the lowest average sales.
