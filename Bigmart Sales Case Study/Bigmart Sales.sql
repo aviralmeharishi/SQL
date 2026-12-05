@@ -55,7 +55,7 @@ select avg(item_outlet_sales), outlet_type from bigmart group by 2;
 
 
 -- 15.	Find the highest item outlet sales recorded for each item type.
-select max(item_outlet_sales) from bigmart group by item_type;
+select item_type, max(item_outlet_sales) as highest_sale from bigmart group by item_type;
 
 
 -- 16.	Find the total number of items sold in each outlet.
