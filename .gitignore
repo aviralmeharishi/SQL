@@ -1,0 +1,10 @@
+# MySQL Workbench and editor leftovers
+*.mwb.bak
+*.bak
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local exports and secrets
+*.env
+.env
