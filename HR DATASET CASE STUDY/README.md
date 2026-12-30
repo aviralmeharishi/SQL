@@ -6,7 +6,7 @@ This case study analyzes the HR dataset, focusing on SQL queries using Joins and
 
 ## Dataset Structure 📂
 
-The HR dataset consists of the following tables:
+The HR dataset consists of the following **7 tables**:
 
 ### EMPLOYEES 👩‍💻👨‍💻
 - `EMPLOYEE_ID`: Unique ID for each employee.
@@ -43,6 +43,15 @@ The HR dataset consists of the following tables:
 ### REGIONS 🌎
 - `REGION_ID`: Unique ID for each region.
 - `REGION_NAME`: Name of the region.
+
+### JOB_HISTORY 🕒
+- `EMPLOYEE_ID`: Employee ID referencing `employees` (composite unique key with `START_DATE`).
+- `START_DATE`: Date the employee started the role.
+- `END_DATE`: Date the employee left the role.
+- `JOB_ID`: Job role held during that period (FK → `jobs`).
+- `DEPARTMENT_ID`: Department during that period (FK → `departments`).
+
+See the full 7-table schema in [**ER Diagram.md**](ER%20Diagram.md) (Mermaid + MySQL Workbench screenshot).
 
 ## Case Study Focus 🔍
 
@@ -86,6 +95,6 @@ To execute the queries in this case study, follow these steps:
 
 ## License 📜
 
-This case study is open-source and available under the [MIT License](https://opensource.org/licenses/MIT).
+This case study is open-source and available under the [Apache License 2.0](../LICENSE).
 
 
