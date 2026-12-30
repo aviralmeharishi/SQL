@@ -49,10 +49,10 @@ Every folder ships its own data/DDL script so you can rebuild the schema and run
 
 ```mermaid
 flowchart LR
-    A[Basics<br/>SELECT · WHERE · DISTINCT] --> B[Aggregations<br/>GROUP BY · HAVING · CASE]
-    B --> C[Joins<br/>INNER · LEFT · Self JOIN]
-    C --> D[Subqueries & CTEs<br/>Correlated · WITH]
-    D --> E[Window Functions<br/>RANK · LAG · NTILE · Moving Avg]
+    A["Basics\nSELECT, WHERE, DISTINCT"] --> B["Aggregations\nGROUP BY, HAVING, CASE"]
+    B --> C["Joins\nINNER, LEFT, Self JOIN"]
+    C --> D["Subqueries and CTEs\nCorrelated, WITH"]
+    D --> E["Window Functions\nRANK, LAG, NTILE, Moving Avg"]
 ```
 
 ## 🚀 Run it yourself

@@ -58,7 +58,7 @@ erDiagram
         int department_id FK
     }
     job_history {
-        int employee_id PK_FK
+        int employee_id PK, FK
         date start_date PK
         date end_date
         varchar job_id FK
