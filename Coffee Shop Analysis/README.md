@@ -21,6 +21,51 @@ A coffee chain sells six drinks across ten Indian cities. The data covers **Janu
 
 <p align="center"><img src="er_diagram.png" width="700" alt="ER diagram of the coffee shop database"></p>
 
+<details>
+<summary><b>View Mermaid schema (Day/Night adaptive)</b></summary>
+
+```mermaid
+erDiagram
+    customers ||--o{ orders : places
+    orders ||--|{ orderdetails : contains
+    products ||--o{ orderdetails : "sold as"
+
+    customers {
+        int customer_id PK
+        varchar first_name
+        varchar last_name
+        varchar email
+        varchar contact_number
+        varchar working_city
+        varchar Birth_State
+        date registration_date
+    }
+    products {
+        int product_id PK
+        varchar product_name
+        varchar category
+        decimal price
+        int stock
+    }
+    orders {
+        int order_id PK
+        int customer_id FK
+        date order_date
+        int region_id
+        decimal total_amount
+    }
+    orderdetails {
+        int order_detail_id PK
+        int order_id FK
+        int product_id FK
+        int quantity
+        int Retail_Price
+    }
+```
+
+<sub>Generated from <code>Coffee Shop Analysis table creation.sql</code>.</sub>
+</details>
+
 ## ✨ What the data says
 
 | | |
