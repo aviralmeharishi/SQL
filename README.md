@@ -21,7 +21,7 @@
 | 👩‍💼 [**HR Dataset Case Study**](HR%20DATASET%20CASE%20STUDY) | Salaries, departments and job history | 7 tables | JOINs and subqueries |
 | 🏪 [**Bigmart Sales Case Study**](Bigmart%20Sales%20Case%20Study) | Which items and outlets drive sales? | 1 table, 8,523 rows | GROUP BY / HAVING, CTEs, `NTILE`, outlet totals vs average |
 
-Every folder has its own data script, so you can rebuild the database and run every query yourself.
+Every multi-table case study includes a native **Mermaid ER diagram** (built from its exact `.sql` DDL and foreign keys), plus its data script so you can rebuild the database and run every query yourself.
 
 ## ✨ A few findings
 
@@ -48,7 +48,7 @@ Then, in MySQL (Workbench or the command line), run the scripts in this order:
 |---|---|---|---|
 | Coffee Shop | `Coffee Shop Analysis table creation.sql` | `coffee_sales_data.sql` | `Coffee Shop Analysis.sql` |
 | Supply Chain | `1_DDL_Case Study.sql` | `2_Data.sql`, then `3_Data Constraints.sql` | `SQL CASE STUDY.sql` |
-| HR | — | the files in `Data/` | `HR DATASET CASE STUDY.sql` |
+| HR | — | `Data/hr_*.sql` (regions → countries → locations → jobs → departments → employees → job_history) | `HR DATASET CASE STUDY.sql` |
 
 ## 🧰 SQL covered
 
